@@ -1,0 +1,18 @@
+FROM alpine:3.20.2
+
+ARG COUNTRY
+ENV COUNTRY=${COUNTRY:-lt}
+
+EXPOSE 8888
+
+RUN apk add --no-cache tinyproxy nano bash openvpn supervisor curl
+RUN mkdir -p /var/run/tinyproxy /var/log/tinyproxy /srv/entrypoint && \
+    chown nobody:nobody /var/run/tinyproxy /var/log/tinyproxy
+
+COPY conf/tinyproxy/tinyproxy.conf /etc/tinyproxy/tinyproxy.conf
+COPY conf/openvpn/* /etc/openvpn/
+COPY conf/supervisor/*.conf /etc/supervisor/conf.d/
+COPY entrypoint.sh /srv/entrypoint.sh
+
+ENTRYPOINT ["/srv/entrypoint.sh"]
+

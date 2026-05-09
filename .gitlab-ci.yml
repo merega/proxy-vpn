@@ -1,0 +1,23 @@
+stages:
+  - build
+  - deploy
+
+build_image:
+  stage: build
+  tags:
+    - node-vpn
+  script:
+    - docker build -t registry.mycompany.com/fdp/proxyvpn:latest .
+    - docker push registry.mycompany.com/fdp/proxyvpn:latest
+  only:
+    - main
+
+deploy_image:
+    stage: deploy
+    tags:
+      - node-vpn
+    script:
+      - docker pull registry.mycompany.com/fdp/proxyvpn:latest
+      - ./run-proxy.sh deploy
+    only:
+      - main

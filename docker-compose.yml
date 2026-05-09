@@ -1,0 +1,19 @@
+services:
+  proxy:
+    image: proxy:latest
+    container_name: proxy-$COUNTRY
+    network_mode: "host"
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+    dns:
+      - 8.8.8.8
+    environment:
+      - COUNTRY=$COUNTRY
+    ports:
+      - $PROXY_PORT
+    volumes:
+      - ./conf/supervisor/supervisord.conf:/etc/supervisor/conf.d/supervisor.conf
+    command: /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisor.conf
+    restart: always
