@@ -1,3 +1,5 @@
 passwd.*
 .idea
 *.ovpn
+*.crt
+*.pem
